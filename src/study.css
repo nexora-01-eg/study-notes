@@ -1,0 +1,234 @@
+/* Study notes — reading layer on top of the portfolio design system.
+   One rule above the rest: this is a page to read from for an hour, not a
+   page to look at for ten seconds. Measure, line-height and contrast come
+   before any ornament. */
+
+.read{max-width:min(100% - 2*var(--s-4), 68ch);margin-inline:auto}
+.read > * + *{margin-block-start:var(--s-4)}
+
+.read h1{font-size:clamp(1.9rem,6vw,2.6rem);line-height:1.25}
+.read h2{font-size:clamp(1.25rem,4.4vw,1.5rem);line-height:1.4;margin-block-start:var(--s-7)}
+.read h3{font-size:1.1rem;line-height:1.5;margin-block-start:var(--s-5)}
+.read p{font-size:1.125rem;line-height:1.95;color:var(--c-text);margin-block:var(--s-3)}
+.read li{font-size:1.125rem;line-height:1.9;margin-block:var(--s-2)}
+.read ul,.read ol{padding-inline-start:1.4em}
+.read strong{color:var(--c-gold-200);font-weight:700}
+
+/* section marker: a gold rule and a small label, no boxes */
+.sec-head{display:flex;align-items:baseline;gap:var(--s-3);margin-block-start:var(--s-8);
+  padding-block-end:var(--s-2);border-block-end:1px solid var(--c-line)}
+.sec-head .n{font-family:var(--ff-ui);font-size:var(--t-caption);color:var(--c-gold-400);letter-spacing:.14em}
+
+/* the exam strip on a course page */
+.exam{display:flex;flex-wrap:wrap;gap:var(--s-3) var(--s-6);padding:var(--s-4);
+  border:1px solid var(--c-line-2);border-radius:var(--r-md);background:var(--c-fill);margin-block:var(--s-5)}
+.exam div{display:flex;flex-direction:column;gap:2px}
+.exam dt{font-family:var(--ff-ui);font-size:var(--t-caption);color:var(--c-text-3);letter-spacing:.08em}
+.exam dd{margin:0;font-family:var(--ff-display);font-size:1.15rem;color:var(--c-gold-200)}
+
+/* key terms: definition list, quiet */
+.terms{display:grid;gap:var(--s-3);margin-block-start:var(--s-4)}
+.terms div{padding-block:var(--s-3);border-block-start:1px solid var(--c-line)}
+.terms dt{font-family:var(--ff-display);color:var(--c-gold-200);font-size:1.05rem}
+.terms dd{margin:2px 0 0;color:var(--c-text-2);line-height:1.8}
+
+/* home: course list */
+.courses{display:grid;gap:var(--s-3);margin-block:var(--s-6)}
+.courses a{display:grid;grid-template-columns:1fr auto;gap:var(--s-2) var(--s-4);align-items:baseline;
+  padding:var(--s-4) var(--s-5);border:1px solid var(--c-line);border-radius:var(--r-md);
+  text-decoration:none;background:var(--c-ink-2);transition:border-color .2s,background .2s}
+.courses a:hover{border-color:var(--c-line-3);background:var(--c-fill)}
+.courses a:focus-visible{outline:2px solid var(--c-focus);outline-offset:2px}
+.courses .t{font-family:var(--ff-display);font-size:1.2rem;color:var(--c-gold-200);line-height:1.4}
+.courses .d{font-family:var(--ff-ui);font-size:var(--t-caption);color:var(--c-text-3);white-space:nowrap}
+.courses .s{grid-column:1 / -1;font-size:.95rem;color:var(--c-text-2);line-height:1.6}
+
+/* back link in the bar */
+.back{font-family:var(--ff-ui);font-size:var(--t-small);color:var(--c-gold-200);text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;padding:10px 0;min-height:44px}
+.back:hover{color:var(--c-gold-100)}
+
+@media print{
+  body{background:#fff;color:#111}
+  .topbar,.foot,.skip{display:none}
+  .read p,.read li{color:#111}
+}
+
+/* ---------- components borrowed from the portfolio page layer ---------- */
+.topbar{position:sticky;inset-block-start:0;z-index:var(--z-sticky);
+  background:rgba(7,6,10,.82);backdrop-filter:blur(14px);border-block-end:1px solid var(--c-line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);min-height:66px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:var(--s-3);font-family:var(--ff-display);font-size:1.1rem;text-decoration:none}
+.brand .ms{width:38px;height:38px;display:grid;place-items:center;border:1px solid var(--c-line-2);border-radius:var(--r-sm);
+  font-family:var(--ff-ui);font-weight:700;font-size:.9rem;color:var(--c-gold-200);
+  background:linear-gradient(160deg,rgba(217,180,106,.16),rgba(217,180,106,.02))}
+.brand .nm{color:var(--c-text)}
+.brand .nm small{display:block;font-family:var(--ff-ui);font-size:.58rem;letter-spacing:.2em;color:var(--c-text-3);line-height:1.3;margin-top:2px}
+.top-actions{display:flex;align-items:center;gap:var(--s-2)}
+.foot{border-block-start:1px solid var(--c-line);margin-block-start:var(--s-9);padding-block:var(--s-6);
+  font-family:var(--ff-ui);font-size:var(--t-caption);color:var(--c-text-3)}
+.skip{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip:focus{width:auto;height:auto;clip-path:none;overflow:visible;inset-inline-start:var(--s-4);inset-block-start:var(--s-2);z-index:99;background:var(--c-gold-300);color:#0a0810;padding:10px 14px;border-radius:8px}
+
+/* reading column: everything starts at the same edge, nothing centred */
+.read,.read h1,.read h2,.read h3,.read p,.read li,.read dl,.sec-head,.courses{text-align:start}
+.sec-head{display:flex;flex-direction:row;align-items:baseline;gap:var(--s-3)}
+.sec-head h2{margin:0}
+
+/* ---------- page components (content build) ---------- */
+.course{max-width:min(100% - 2*var(--s-4),68ch);margin-inline:auto;padding-block-start:var(--s-5)}
+.hero{max-width:min(100% - 2*var(--s-4),68ch);margin-inline:auto;padding-block:var(--s-7) var(--s-5)}
+.eyebrow{color:var(--c-gold-400);margin:0 0 var(--s-3)}
+.h1{font-family:var(--ff-display);font-size:clamp(1.85rem,7vw,2.5rem);line-height:1.28;margin:0 0 var(--s-3);color:var(--c-text)}
+.lead{font-size:1.1rem;line-height:1.95;color:var(--c-text-2);margin:0}
+.exam .k{font-family:var(--ff-ui);font-size:var(--t-caption);color:var(--c-text-3);letter-spacing:.06em}
+.exam .v{font-family:var(--ff-display);font-size:1.05rem;color:var(--c-gold-200);line-height:1.5}
+
+/* the syllabus notice: calm, always visible, never collapsed */
+.notice{margin-block:var(--s-6);padding:var(--s-5);border:1px solid var(--c-line-2);border-radius:var(--r-md);
+  background:var(--c-ink-2);border-inline-start:3px solid var(--c-gold-600)}
+.notice-h{font-family:var(--ff-display);font-size:1.15rem;line-height:1.5;margin:0 0 var(--s-3);color:var(--c-gold-200)}
+.notice-body p{font-size:1.0625rem;line-height:1.9;color:var(--c-text-2);margin:0 0 var(--s-3)}
+.notice-body p:last-child{margin-bottom:0}
+.notice-body strong{display:block;font-family:var(--ff-ui);font-size:var(--t-caption);letter-spacing:.04em;
+  color:var(--c-gold-400);margin-block-end:6px}
+
+.toc{margin-block:var(--s-6);padding-block:var(--s-4);border-block:1px solid var(--c-line)}
+.toc-h{color:var(--c-text-3);margin:0 0 var(--s-3)}
+.toc ol{margin:0;padding-inline-start:1.5em;display:grid;gap:6px}
+.toc li{font-size:1rem;line-height:1.6}
+.toc a{color:var(--c-text-2);text-decoration:none;border-block-end:1px solid transparent;padding-block:4px;display:inline-block}
+.toc a:hover,.toc a:focus-visible{color:var(--c-gold-200);border-block-end-color:var(--c-line-2)}
+
+.prose{text-align:start}
+.prose p{font-size:1.125rem;line-height:1.95;color:var(--c-text);margin-block:var(--s-3)}
+.prose ul,.prose ol{padding-inline-start:1.4em;margin-block:var(--s-3)}
+.prose li{font-size:1.125rem;line-height:1.9;margin-block:var(--s-2)}
+.prose strong{color:var(--c-gold-200)}
+.prose code{font-family:var(--ff-ui);font-size:.95em;background:var(--c-fill);padding:2px 5px;border-radius:4px}
+.unit{padding-block-start:var(--s-5)}
+.unit + .unit{border-block-start:1px solid var(--c-line);margin-block-start:var(--s-6)}
+.h2{font-family:var(--ff-display);font-size:clamp(1.2rem,4.6vw,1.45rem);line-height:1.45;margin:0 0 var(--s-4);color:var(--c-text)}
+.h3{font-family:var(--ff-display);font-size:1.075rem;line-height:1.5;margin:var(--s-5) 0 var(--s-2);color:var(--c-gold-200)}
+.aside-h{color:var(--c-text-2)}
+.aside-p{border-inline-start:2px solid var(--c-line-2);padding-inline-start:var(--s-4);color:var(--c-text-2)}
+
+/* worked solutions: quiet gold rule, no card */
+.work{margin-block:var(--s-4);padding:var(--s-3) var(--s-4);border-radius:var(--r-sm);
+  background:linear-gradient(180deg,rgba(217,180,106,.06),rgba(217,180,106,.015));border:1px solid var(--c-line)}
+.work .h3{margin-block-start:0}
+.work p,.work li{font-size:1.0625rem}
+
+/* tables: readable at 390, scroll only when they truly cannot wrap */
+.tw{margin-block:var(--s-4);border:1px solid var(--c-line);border-radius:var(--r-sm);overflow-x:auto;
+  -webkit-overflow-scrolling:touch;background:var(--c-ink-2)}
+.tw table{width:100%;border-collapse:collapse;font-size:.98rem;text-align:start}
+.tw thead th{font-family:var(--ff-ui);font-size:var(--t-caption);font-weight:600;color:var(--c-gold-300);
+  text-align:start;padding:10px 12px;background:rgba(217,180,106,.05);border-block-end:1px solid var(--c-line-2);white-space:nowrap}
+.tw td{padding:11px 12px;line-height:1.75;color:var(--c-text);vertical-align:top;border-block-start:1px solid var(--c-line)}
+.tw tbody tr:first-child td{border-block-start:0}
+.tw tbody tr:nth-child(even){background:rgba(255,255,255,.012)}
+.tw td:first-child{color:var(--c-text-2)}
+.tw.idx td:first-child,.tw.idx th:first-child{width:2.6em;white-space:nowrap;color:var(--c-gold-400);
+  font-family:var(--ff-ui);font-size:var(--t-caption)}
+.q{margin-block:var(--s-4);padding-inline-start:var(--s-4);border-inline-start:2px solid var(--c-gold-600);color:var(--c-text-2);font-size:1.0625rem}
+
+/* home list */
+.list{max-width:min(100% - 2*var(--s-4),68ch);margin-inline:auto;display:grid;gap:var(--s-3);padding-block-end:var(--s-6)}
+.card{display:grid;grid-template-columns:1fr;gap:var(--s-2);padding:var(--s-4) var(--s-5);border:1px solid var(--c-line);
+  border-radius:var(--r-md);background:var(--c-ink-2);text-decoration:none;transition:border-color .2s,background .2s}
+.card:hover,.card:focus-visible{border-color:var(--c-line-3);background:var(--c-fill);outline:none}
+.card-date{font-family:var(--ff-ui);font-size:var(--t-caption);color:var(--c-gold-400);display:flex;gap:8px;flex-wrap:wrap}
+.card-date em{font-style:normal;color:var(--c-text-3)}
+.card-t{display:block;font-family:var(--ff-display);font-size:1.2rem;line-height:1.45;color:var(--c-gold-200)}
+.card-s{display:block;font-size:.98rem;line-height:1.7;color:var(--c-text-2);margin-block-start:6px}
+
+@media print{
+  .notice{border:1px solid #999;background:#fff}
+  .notice-h,.prose strong,.h2,.h3,.card-t{color:#000}
+  .tw{border-color:#999}
+  .tw td,.tw thead th{color:#111;background:#fff}
+}
+
+/* phones: a 3+ column table becomes stacked rows with its own labels,
+   because a squeezed column is where reading actually breaks */
+@media (max-width:560px){
+  .tw.stk{border:0;background:none;overflow:visible}
+  .tw.stk table,.tw.stk thead,.tw.stk tbody,.tw.stk tr,.tw.stk td{display:block;width:auto}
+  .tw.stk thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .tw.stk tr{border:1px solid var(--c-line);border-radius:var(--r-sm);background:var(--c-ink-2);
+    padding:var(--s-3) var(--s-4);margin-block-end:var(--s-3)}
+  .tw.stk tbody tr:nth-child(even){background:var(--c-ink-2)}
+  .tw.stk td{border:0;padding:0;font-size:1.0625rem;line-height:1.85}
+  .tw.stk td + td{margin-block-start:var(--s-3);padding-block-start:var(--s-3);border-block-start:1px solid var(--c-line)}
+  .tw.stk td::before{content:attr(data-label);display:block;font-family:var(--ff-ui);font-size:var(--t-caption);
+    color:var(--c-gold-400);margin-block-end:4px}
+  .tw.stk td:first-child{color:var(--c-gold-400);font-family:var(--ff-ui);font-size:var(--t-caption)}
+  .tw.stk td:first-child::before{content:none}
+}
+
+/* links and rules inside the reading column */
+.prose a{color:var(--c-gold-300);text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+.prose a:hover,.prose a:focus-visible{color:var(--c-gold-100)}
+.prose p,.prose li,.notice-body p{overflow-wrap:break-word}
+.rule{border:0;border-block-start:1px solid var(--c-line);margin-block:var(--s-6)}
+
+/* ---------- exam practice ---------- */
+.quiz{margin-block:var(--s-8) 0;padding:var(--s-5);border:1px solid var(--c-line-2);border-radius:var(--r-md);
+  background:linear-gradient(180deg,rgba(217,180,106,.05),rgba(217,180,106,.01))}
+.quiz-h{font-family:var(--ff-display);font-size:clamp(1.3rem,5vw,1.6rem);line-height:1.4;margin:0 0 var(--s-2);color:var(--c-gold-200)}
+.quiz-sub{font-size:1.0625rem;line-height:1.9;color:var(--c-text-2);margin:0 0 var(--s-4)}
+.q-meta{display:flex;gap:var(--s-4);flex-wrap:wrap;font-family:var(--ff-ui);font-size:var(--t-caption);color:var(--c-text-3);margin-block-end:var(--s-4)}
+.q-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;
+  border:1px solid var(--c-gold-600);border-radius:var(--r-sm);background:rgba(217,180,106,.1);color:var(--c-gold-100);
+  font-family:var(--ff-ui);font-size:1rem;cursor:pointer;transition:background .15s,border-color .15s}
+.q-btn:hover,.q-btn:focus-visible{background:rgba(217,180,106,.2);border-color:var(--c-gold-400);outline:none}
+.q-bar{height:3px;background:var(--c-line);border-radius:2px;overflow:hidden;margin-block-end:var(--s-4)}
+.q-bar i{display:block;height:100%;width:0;background:var(--c-gold-500);transition:width .25s}
+.q-top{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);margin-block-end:var(--s-3)}
+.q-count{font-family:var(--ff-ui);font-size:var(--t-caption);color:var(--c-text-3)}
+.q-chip{font-family:var(--ff-ui);font-size:var(--t-caption);color:var(--c-gold-400);border:1px solid var(--c-line-2);
+  border-radius:999px;padding:3px 10px}
+.q-text{font-family:var(--ff-display);font-size:1.2rem;line-height:1.75;color:var(--c-text);margin:0 0 var(--s-4)}
+.q-options{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-3);margin-block:var(--s-3)}
+.q-opt{min-height:52px;padding:12px 16px;border:1px solid var(--c-line-2);border-radius:var(--r-sm);
+  background:var(--c-ink-2);color:var(--c-text);font-family:var(--ff-ui);font-size:1.05rem;cursor:pointer;
+  transition:border-color .15s,background .15s}
+.q-opt:hover:not(:disabled),.q-opt:focus-visible:not(:disabled){border-color:var(--c-gold-600);background:var(--c-fill);outline:none}
+.q-opt:disabled{cursor:default}
+.q-opt.is-right{border-color:#4f8f63;background:rgba(79,143,99,.14);color:#bfe3c9}
+.q-opt.is-wrong{border-color:#a5564f;background:rgba(165,86,79,.14);color:#eec7c2}
+.q-write{width:100%;box-sizing:border-box;padding:12px 14px;border:1px solid var(--c-line-2);border-radius:var(--r-sm);
+  background:var(--c-ink-2);color:var(--c-text);font-family:var(--ff-body,var(--ff-display));font-size:1.0625rem;
+  line-height:1.8;resize:vertical;margin-block-end:var(--s-3)}
+.q-write:focus{outline:none;border-color:var(--c-gold-600)}
+.q-verdict{margin-block-start:var(--s-4);padding:var(--s-4);border-radius:var(--r-sm);font-size:1.0625rem;line-height:1.9}
+.q-verdict.ok{background:rgba(79,143,99,.1);border:1px solid rgba(79,143,99,.4);color:#cfe8d6}
+.q-verdict.no{background:rgba(165,86,79,.1);border:1px solid rgba(165,86,79,.4);color:#f0d3cf}
+.q-next{margin-block-start:var(--s-4)}
+.q-model{margin-block-start:var(--s-4);padding:var(--s-4);border:1px solid var(--c-line);border-radius:var(--r-sm);
+  background:var(--c-ink-2)}
+.q-model-h{font-family:var(--ff-ui);font-size:var(--t-caption);color:var(--c-gold-400);margin:0 0 var(--s-2)}
+.q-model p{font-size:1.0625rem;line-height:1.9;color:var(--c-text);margin:0 0 var(--s-2)}
+.q-self{color:var(--c-text-2);margin-block-start:var(--s-3)}
+.q-score{font-family:var(--ff-display);font-size:2rem;color:var(--c-text);margin:0 0 var(--s-2)}
+.q-score strong{color:var(--c-gold-200)}
+.q-score span{font-size:1.1rem;color:var(--c-text-3)}
+.q-score-msg{font-size:1.0625rem;line-height:1.9;color:var(--c-text-2);margin:0 0 var(--s-4)}
+.q-review{margin:0 0 var(--s-4);padding-inline-start:1.3em}
+.q-review li{margin-block-end:var(--s-3)}
+.q-review-q{font-size:1rem;line-height:1.7;color:var(--c-text);margin:0 0 4px}
+.q-review-a{font-size:1rem;line-height:1.8;color:var(--c-text-2);margin:0}
+.quiz-jump{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-family:var(--ff-ui);
+  font-size:var(--t-small);color:var(--c-gold-200);text-decoration:none;border-block-end:1px solid var(--c-line-2)}
+.quiz-jump:hover,.quiz-jump:focus-visible{color:var(--c-gold-100);border-block-end-color:var(--c-gold-400)}
+@media print{.quiz{display:none}}
+
+/* numbered lists: draw the number ourselves so it reads 1. at the right edge in RTL */
+.toc ol,.q-review{list-style:none;counter-reset:n;padding-inline-start:0}
+.toc li,.q-review li{counter-increment:n;position:relative;padding-inline-start:1.9em}
+.toc li::before,.q-review li::before{content:counter(n) ".";position:absolute;inset-inline-start:0;top:0;
+  font-family:var(--ff-ui);font-size:var(--t-caption);color:var(--c-gold-400);line-height:1.9}
+
+/* anchor jumps must clear the sticky bar */
+section[id],article[id],.quiz[id]{scroll-margin-block-start:84px}

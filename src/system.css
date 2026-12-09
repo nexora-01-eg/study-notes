@@ -1,0 +1,272 @@
+/* ============================================================
+   MOHAMED SADEK — DESIGN SYSTEM
+   Layer 1: tokens. Layer 2: primitives. Layer 3: components.
+   Everything below composes; no page styles live here.
+   ============================================================ */
+
+/* ---------- LAYER 1: TOKENS ---------- */
+:root{
+  /* colour — ground */
+  --c-ink:#07060a;
+  --c-ink-2:#0b0910;
+  --c-ink-3:#100d15;
+  --c-ink-4:#16121c;
+
+  /* colour — gold ramp */
+  --c-gold-100:#fbf3dd;
+  --c-gold-200:#f6e7bd;
+  --c-gold-300:#e8cd8f;
+  --c-gold-400:#d9b46a;
+  --c-gold-500:#c39a4e;
+  --c-gold-600:#9a7734;
+  --c-gold-700:#6b5222;
+
+  /* colour — text */
+  --c-text:#f4eee2;
+  --c-text-2:#cfc6b4;
+  --c-text-3:#a1957f;
+  --c-text-4:#7d7364;
+
+  /* colour — lines and states */
+  --c-line:rgba(217,180,106,.16);
+  --c-line-2:rgba(217,180,106,.30);
+  --c-line-3:rgba(217,180,106,.55);
+  --c-fill:rgba(217,180,106,.07);
+  --c-fill-2:rgba(217,180,106,.12);
+  --c-focus:#f6e7bd;
+  --c-live:#63d38a;
+
+  /* type families */
+  --ff-display:'Amiri','Times New Roman',serif;
+  --ff-ui:'Cairo','Segoe UI',Tahoma,sans-serif;
+
+  /* type scale — fluid, phone to desktop */
+  --t-display:clamp(2.9rem,8.4vw,7.4rem);
+  --t-h1:clamp(2.2rem,5.2vw,4.1rem);
+  --t-h2:clamp(1.85rem,4.1vw,3.2rem);
+  --t-h3:clamp(1.32rem,2.3vw,1.85rem);
+  --t-h4:clamp(1.08rem,1.5vw,1.3rem);
+  --t-lead:clamp(1rem,1.3vw,1.15rem);
+  --t-body:1.0625rem;   /* 17px */
+  --t-small:.92rem;
+  --t-caption:.8125rem;
+  --t-micro:.6875rem;
+
+  /* line heights */
+  --lh-tight:1.08;
+  --lh-head:1.2;
+  --lh-body:1.85;
+
+  /* spacing — 4px base */
+  --s-1:4px;  --s-2:8px;  --s-3:12px; --s-4:16px; --s-5:24px;
+  --s-6:32px; --s-7:48px; --s-8:64px; --s-9:96px; --s-10:128px;
+  --s-gutter:clamp(18px,4vw,44px);
+  --s-section:clamp(48px,6.2vw,96px);
+
+  /* radii */
+  --r-sm:9px; --r-md:11px; --r-lg:16px; --r-pill:999px;
+
+  /* elevation */
+  --e-gold:0 14px 34px -16px rgba(217,180,106,.7);
+  --e-gold-hi:0 20px 44px -16px rgba(217,180,106,.85);
+  --e-deep:0 40px 60px rgba(0,0,0,.75);
+
+  /* layout */
+  --w-max:1260px;
+  --w-text:62ch;
+  --grid-cols:12;
+  --grid-gap:clamp(14px,2.2vw,28px);
+
+  /* motion */
+  --d-fast:.18s; --d-base:.25s; --d-slow:.4s;
+  --ease:cubic-bezier(.22,.61,.36,1);
+
+  /* z */
+  --z-base:2; --z-sticky:60; --z-modal:90;
+}
+
+/* ---------- LAYER 2: PRIMITIVES ---------- */
+.sys-reset{box-sizing:border-box}
+*,*::before,*::after{box-sizing:border-box}
+
+body.sys{
+  margin:0;background:var(--c-ink);color:var(--c-text);
+  font-family:var(--ff-ui);font-size:var(--t-body);line-height:var(--lh-body);
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* touch targets — phone first */
+@media(max-width:620px){
+  .btn,.chip{min-height:44px}
+  .btn--sm{min-height:44px;padding:11px 18px}
+}
+
+.wrap{width:100%;max-width:var(--w-max);margin-inline:auto;padding-inline:var(--s-gutter)}
+.stack>*+*{margin-block-start:var(--s-5)}
+.grid{display:grid;gap:var(--grid-gap);grid-template-columns:repeat(var(--grid-cols),minmax(0,1fr))}
+.col-3{grid-column:span 3}.col-4{grid-column:span 4}.col-6{grid-column:span 6}
+.col-8{grid-column:span 8}.col-12{grid-column:span 12}
+@media(max-width:900px){
+  .col-3,.col-4,.col-6,.col-8{grid-column:span 6}
+}
+@media(max-width:620px){
+  .col-3,.col-4,.col-6,.col-8{grid-column:span 12}
+}
+
+/* ---------- LAYER 3: COMPONENTS ---------- */
+
+/* type utilities */
+.d-display{font-family:var(--ff-display);font-size:var(--t-display);line-height:var(--lh-tight);font-weight:700;margin:0}
+.d-h1{font-family:var(--ff-display);font-size:var(--t-h1);line-height:var(--lh-head);font-weight:700;margin:0}
+.d-h2{font-family:var(--ff-display);font-size:var(--t-h2);line-height:var(--lh-head);font-weight:700;margin:0}
+.d-h3{font-family:var(--ff-display);font-size:var(--t-h3);line-height:var(--lh-head);font-weight:700;margin:0}
+.d-h4{font-family:var(--ff-ui);font-size:var(--t-h4);line-height:1.4;font-weight:700;margin:0}
+.d-lead{font-size:var(--t-lead);color:var(--c-text-2);max-width:var(--w-text);margin:0}
+.d-body{font-size:var(--t-body);margin:0}
+.d-small{font-size:var(--t-small);color:var(--c-text-2);margin:0}
+.d-caption{font-size:var(--t-caption);color:var(--c-text-3);margin:0}
+.d-micro{font-size:var(--t-micro);letter-spacing:.24em;text-transform:uppercase;color:var(--c-text-4);margin:0}
+
+/* gold gradient text, for display only */
+.gold-grad{
+  background:linear-gradient(178deg,#fff8e6 6%,var(--c-gold-200) 32%,var(--c-gold-400) 62%,var(--c-gold-600) 96%);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+
+/* eyebrow */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:var(--s-3);color:var(--c-gold-400);
+  font-size:var(--t-micro);letter-spacing:.26em;text-transform:uppercase;font-weight:700;
+}
+.eyebrow::before{content:"";width:34px;height:1px;background:linear-gradient(90deg,transparent,var(--c-gold-400))}
+.eyebrow .num{letter-spacing:.1em;color:var(--c-text-3)}
+
+/* button */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--s-2);
+  padding:13px 24px;border-radius:var(--r-md);border:1px solid transparent;
+  font-family:var(--ff-ui);font-weight:700;font-size:var(--t-small);line-height:1;
+  cursor:pointer;transition:transform var(--d-fast) var(--ease),box-shadow var(--d-base),background var(--d-base),border-color var(--d-base);
+  text-decoration:none;
+}
+.btn--gold{background:linear-gradient(160deg,var(--c-gold-200),var(--c-gold-400) 45%,#b28a3f);color:#14100a;box-shadow:var(--e-gold)}
+.btn--gold:hover{transform:translateY(-2px);box-shadow:var(--e-gold-hi)}
+.btn--ghost{border-color:var(--c-line-2);color:var(--c-text);background:rgba(255,255,255,.02)}
+.btn--ghost:hover{border-color:var(--c-gold-400);background:var(--c-fill)}
+.btn--sm{padding:9px 16px;font-size:var(--t-caption);border-radius:var(--r-sm)}
+.btn--lg{padding:16px 30px;font-size:var(--t-body)}
+.btn[disabled],.btn--disabled{opacity:.45;pointer-events:none}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--c-focus);outline-offset:2px}
+
+/* chip / tag */
+.chip{
+  display:inline-flex;align-items:center;gap:var(--s-2);padding:7px 14px;border-radius:var(--r-pill);
+  border:1px solid var(--c-line-2);background:var(--c-fill);
+  font-size:var(--t-caption);color:var(--c-gold-200);white-space:nowrap;
+}
+.chip--live i{width:7px;height:7px;border-radius:50%;background:var(--c-live);box-shadow:0 0 0 4px rgba(99,211,138,.16)}
+.tag{
+  display:inline-flex;align-items:center;padding:4px 10px;border-radius:var(--r-sm);
+  border:1px solid var(--c-line);color:var(--c-text-3);
+  font-size:var(--t-micro);letter-spacing:.12em;text-transform:uppercase;
+}
+.tags{display:flex;flex-wrap:wrap;gap:var(--s-2);padding:0;margin:0;list-style:none}
+
+/* card */
+.card{
+  display:flex;flex-direction:column;overflow:hidden;
+  background:linear-gradient(180deg,var(--c-ink-3),var(--c-ink-2));
+  border:1px solid var(--c-line);border-radius:var(--r-lg);
+  transition:border-color var(--d-base),transform var(--d-base) var(--ease);
+}
+.card:hover{border-color:var(--c-line-2);transform:translateY(-3px)}
+.card__media{aspect-ratio:4/3;overflow:hidden;background:var(--c-ink-4)}
+.card__media img{width:100%;height:100%;object-fit:cover;display:block}
+.card__body{padding:var(--s-5);display:flex;flex-direction:column;gap:var(--s-3)}
+.card__meta{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3)}
+
+/* caption pair — Arabic line with its English counterpart */
+.cap{display:flex;flex-direction:column;gap:2px;padding-block:var(--s-3);border-block-start:1px solid var(--c-line)}
+.cap b{font-size:var(--t-caption);color:var(--c-text-2);font-weight:700}
+.cap span{font-size:var(--t-caption);color:var(--c-text-4);direction:ltr;text-align:start}
+@media(min-width:760px){
+  .cap{flex-direction:row;justify-content:space-between;align-items:baseline;gap:var(--s-5)}
+  .cap span{text-align:end;flex:0 1 auto}
+}
+
+/* section header */
+.sec-head{display:flex;flex-direction:column;gap:var(--s-4);margin-bottom:var(--s-7)}
+.sec-head__row{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-5);flex-wrap:wrap}
+.sec-head .rule{height:1px;background:linear-gradient(90deg,transparent,var(--c-line-3),transparent)}
+
+/* divider */
+.divider{height:1px;border:0;margin:0;background:linear-gradient(90deg,transparent,var(--c-line-2),transparent)}
+
+/* media frame */
+.frame{border:1px solid var(--c-line);border-radius:var(--r-lg);overflow:hidden;background:var(--c-ink-3)}
+.frame img{display:block;width:100%;height:auto}
+
+/* focus ring for skip link */
+.skip{position:absolute;inset-block-start:-100px;inset-inline-start:var(--s-4);z-index:var(--z-modal);
+  background:var(--c-gold-200);color:#14100a;padding:10px 16px;border-radius:var(--r-sm);font-weight:700}
+.skip:focus{inset-block-start:var(--s-4)}
+
+/* reduced motion — one switch for the whole system */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;scroll-behavior:auto!important}
+}
+
+/* ---------- LAYER 4: LANGUAGE ----------
+   Two faces per language, same scale. The Arabic pair carries the gold-on-black
+   voice in kufi-leaning Amiri display and Cairo for UI; the Latin pair is a
+   high-contrast serif over Inter so the English tree keeps the same rhythm.
+   Every rule below the font stacks uses logical properties, so one stylesheet
+   serves both directions: no mirrored file, no [dir] overrides for layout. */
+html[lang="ar"]{
+  --ff-display:'Amiri','Times New Roman',serif;
+  --ff-ui:'Cairo',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+html[lang="en"]{
+  --ff-display:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --ff-ui:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+/* Latin display type needs optical tightening the Arabic does not. */
+html[lang="en"] .d-display,html[lang="en"] .d-h1,html[lang="en"] .d-h2,html[lang="en"] .hero-name{letter-spacing:-.015em}
+html[lang="en"] .d-h1,html[lang="en"] .d-h2,html[lang="en"] .hero-name{font-weight:400}
+html[lang="en"] .eyebrow,html[lang="en"] .tag,html[lang="en"] .brand .nm small{letter-spacing:.16em}
+/* Arabic sets its own word spacing; Latin body copy reads looser at the same size. */
+html[lang="en"] body{line-height:1.65}
+/* Anything that points somewhere flips with the direction. */
+[dir="rtl"] .flip{transform:scaleX(-1)}
+/* The language switch sits where the EN chip used to: same box, quiet. */
+.lang{
+  display:inline-flex;align-items:center;justify-content:center;min-height:34px;
+  padding-inline:var(--s-3);border:1px solid var(--c-line-2);border-radius:999px;
+  color:var(--c-gold-200);font-family:var(--ff-ui);font-size:var(--t-small);font-weight:600;
+  text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s,background .2s;
+}
+.lang:hover{border-color:var(--c-line-3);background:var(--c-fill)}
+.lang:focus-visible{outline:2px solid var(--c-focus);outline-offset:2px}
+@media (max-width:620px){.lang{min-height:44px;padding-inline:var(--s-4)}}
+
+/* Header on narrow phones: the language switch and the WhatsApp button both
+   stay, so the brand subtitle and the button label give way first. */
+@media (max-width:620px){
+  .top-actions{gap:var(--s-2)}
+  .btn{white-space:nowrap}
+  .brand .nm small{display:none}
+}
+
+/* Arabic must never be letter-spaced: tracking breaks the joins between
+   letters and turns a word into loose glyphs. Latin keeps its tracking. */
+html[lang="ar"] :where(.eyebrow,.eyebrow .num,.tag,.d-micro,.brand .nm small,.hero-role,.chip,.btn,.lang,.nav a,.num,.card__meta .tag){letter-spacing:0}
+html[lang="ar"] .hero-role{text-transform:none;font-size:var(--t-body)}
+/* The eyebrow rule fades toward the text; in RTL it has to fade the other way. */
+[dir="rtl"] .eyebrow::before{background:linear-gradient(270deg,transparent,var(--c-gold-400))}
+
+/* The <picture> wrapper must not exist as a box: the <img> inside it is what the
+   grid and flex parents size. Without this, the hero figure collapsed to nothing
+   because the picture element, not the image, became the grid item. */
+picture{display:contents}
