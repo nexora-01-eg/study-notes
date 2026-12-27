@@ -71,6 +71,11 @@
   .defs .row:nth-child(odd){border-inline-end:1px solid var(--c-line)}}
 @media (max-width:400px){.plan li{grid-template-columns:56px 1fr}.qa{padding:var(--s-3)}.point{padding:var(--s-3)}
   .steps li{grid-template-columns:18px 1fr;gap:8px}.form{font-size:.95rem}}
+/* single reading column on wide screens: the same 68ch measure the design system uses */
+.unit{max-width:min(100% - 2*var(--s-4),68ch);margin-inline:auto}
+.unit .tw{max-width:100%}
+.defs{display:block!important}
+.defs .row{border-inline-end:0!important}
 </style>
 </head>
 <body class="sys">
